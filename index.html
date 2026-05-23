@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC3 Digital Literacy Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="screen active">
+      <div class="card start-card">
+        <div class="logo">🧠</div>
+        <h1>IC3 Digital Literacy</h1>
+        <p>GS6 Level 2 — Pack 11. Multiple question types: single choice, multi-select, yes/no, and matching.</p>
+        <div class="stats-row">
+          <div class="stat"><span id="total-questions">40</span><small>Questions</small></div>
+          <div class="stat"><span>4</span><small>Types</small></div>
+          <div class="stat"><span>✓</span><small>Feedback</small></div>
+        </div>
+        <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-info">
+          <span id="question-counter">1 / 40</span>
+          <span id="question-type-badge" class="type-badge">Single Choice</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card quiz-card">
+        <div id="category-badge" class="category-badge">IC3</div>
+        <h2 id="question-text">Loading question...</h2>
+        <div id="question-image-wrap" style="display:none">
+          <img id="question-image" class="question-image" src="" alt="Question image" />
+        </div>
+
+        <!-- Single choice / Yes-No options -->
+        <div id="options-grid" class="options-grid"></div>
+
+        <!-- Multi-select options -->
+        <div id="multi-grid" class="options-grid multi-grid" style="display:none"></div>
+
+        <!-- Matching -->
+        <div id="match-area" class="match-area" style="display:none"></div>
+
+        <!-- Feedback box (shown after Next) -->
+        <div id="feedback-box" class="feedback-box" style="display:none"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="nav-buttons">
+        <button id="prev-btn" class="btn btn-secondary" style="display:none">&#8592; Back</button>
+        <button id="next-btn" class="btn btn-primary" disabled>Next &#8594;</button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen" class="screen">
+      <div class="card result-card">
+        <div id="result-emoji" class="result-emoji">🏆</div>
+        <h2 id="result-title">Excellent!</h2>
+        <p id="result-subtitle">You completed the quiz</p>
+
+        <div class="score-circle">
+          <svg viewBox="0 0 120 120">
+            <circle class="score-bg" cx="60" cy="60" r="50"/>
+            <circle id="score-arc" class="score-arc" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="score-text">
+            <span id="final-score">0</span>
+            <small id="score-total">/ 40</small>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="r-stat correct">
+            <span id="correct-count">0</span>
+            <small>Correct</small>
+          </div>
+          <div class="r-stat wrong">
+            <span id="wrong-count">0</span>
+            <small>Wrong</small>
+          </div>
+        </div>
+
+        <div id="grade-badge" class="grade-badge">A+</div>
+
+        <div class="result-buttons">
+          <button id="review-btn" class="btn btn-secondary">Review Answers</button>
+          <button id="restart-btn" class="btn btn-primary">Try Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEW SCREEN -->
+    <div id="review-screen" class="screen">
+      <div class="review-header">
+        <button id="back-btn" class="btn btn-ghost">&#8592; Back</button>
+        <h3>Answer Review</h3>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
